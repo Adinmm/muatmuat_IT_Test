@@ -1,5 +1,14 @@
-import { AlertDialogComp } from "@/components/AlertDialog";
-
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -103,6 +112,8 @@ const ProductPage = () => {
     console.log(formData);
   };
 
+
+
   const handleDelete = (id: number) => {
     const dataDelete = products.filter((item) => item.id !== id);
     setproducts(dataDelete);
@@ -198,7 +209,6 @@ const ProductPage = () => {
           )}
         </div>
       </div>
-
       <h1 className="text-center font-bold text-2xl mb-5">Product Page</h1>
       <div className="w-full flex justify-between items-center p-5 sm: flex-wrap">
         <Button
@@ -247,7 +257,7 @@ const ProductPage = () => {
           {dataFiltered?.map((item) => {
             return (
               <div>
-                {dataFiltered.length === 0 ? (
+                {products.length === 0 ? (
                   <div>Data Kosong</div>
                 ) : (
                   <Card className="relative" key={item.id}>
@@ -263,14 +273,31 @@ const ProductPage = () => {
                         >
                           <Pencil className="hover:text-blue-500 " size={16} />
                         </div>
-
-                        <AlertDialogComp
-                          children={
-                            <div onClick={()=> handleDelete(item.id)} className="border p-1 rounded-full hover:bg-red-100 cursor-pointer">
+                        <AlertDialog>
+                          <AlertDialogTrigger>
+                            <div className="border p-1 rounded-full hover:bg-red-100 cursor-pointer">
                               <Trash className="hover:text-red-500" size={16} />
                             </div>
-                          }
-                        />
+                          </AlertDialogTrigger>
+                          <AlertDialogContent>
+                            <AlertDialogHeader>
+                              <AlertDialogTitle>
+                                Apakah Anda yakin ?
+                              </AlertDialogTitle>
+                              <AlertDialogDescription>
+                                Aksi ini akan menghapus data secara permanen.
+                              </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                              <AlertDialogCancel>Cancel</AlertDialogCancel>
+                              <AlertDialogAction
+                                onClick={() => handleDelete(item.id)}
+                              >
+                                Continue
+                              </AlertDialogAction>
+                            </AlertDialogFooter>
+                          </AlertDialogContent>
+                        </AlertDialog>
                       </div>
                     </div>
                     <CardHeader>
